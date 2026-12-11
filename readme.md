@@ -4,6 +4,10 @@ This is a quick project I put together out of curiosity. During a music listenin
 
 ---
 
+# But What is a Recommendation Algorithm?
+
+A recommendation algorithm is basically a decision making scoring system, design to suggest relevant content to a user based on data. This can be used anywhere, from e-commerce platforms, to streaming services, social networks, supply chain optimization, healthcare, and basically any industry where there is an advantage to be had in successfully predicting what a user might want next.
+
 # Types of Recommendation Algorithms
 
 The first thing I stumbled upon were the two major approaches to solving this problem, which I will shortly talk about below
