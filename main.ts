@@ -1,0 +1,58 @@
+import songs from './data.json';
+import compare from './compare';
+import updateTaste from './rate';
+import { User } from './types';
+
+function rateSong(
+	user: User,
+	songId: number,
+	action: '+' | '-',
+	readSongs: number[],
+): void {
+	const song = songs.find((song) => song.id === songId)!;
+	user.taste = updateTaste(user.taste, song.features, action);
+	readSongs.push(songId);
+}
+
+function recommend(user: User, readSongs: number[], limit = 5) {
+	return songs
+		.filter((song) => !readSongs.includes(song.id))
+		.map((song) => ({
+			song,
+			score: compare(user.taste, song.features),
+		}))
+		.sort((first, second) => second.score - first.score)
+		.slice(0, limit);
+}
+
+export default function main() {
+	const user: User = {
+		id: 1,
+		name: 'Name',
+		taste: {
+			rock: 0,
+			acoustic: 0,
+			danceability: 0,
+			electronic: 0,
+			energy: 0,
+			valence: 0,
+			'90s': 0,
+		},
+	};
+
+	const readSongs: number[] = [];
+
+	// Example ratings: like two 90s rock songs, dislike an electronic dance track
+	rateSong(user, 1, '+', readSongs); // Champagne Supernova - Oasis
+	rateSong(user, 4, '+', readSongs); // Creep - Radiohead
+	rateSong(user, 6, '-', readSongs); // Around the World - Daft Punk
+
+	const recommendations = recommend(user, readSongs, 5);
+
+	console.log(`Top recommendations for ${user.name}:`);
+	recommendations.forEach(({ song, score }, index) => {
+		console.log(`${index + 1}. ${song.title} (score: ${score.toFixed(3)})`);
+	});
+}
+
+main();
