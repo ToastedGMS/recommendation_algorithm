@@ -1,0 +1,652 @@
+[
+    {
+        "id": 1,
+        "title": "Champagne Supernova - Oasis",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.05,
+            "acoustic": 0.25,
+            "energy": 0.65,
+            "valence": 0.3,
+            "danceability": 0.35,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 2,
+        "title": "Song 2 - Blur",
+        "features": {
+            "rock": 0.95,
+            "electronic": 0.05,
+            "acoustic": 0.05,
+            "energy": 0.9,
+            "valence": 0.65,
+            "danceability": 0.55,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 3,
+        "title": "Fools Gold - The Stone Roses",
+        "features": {
+            "rock": 0.7,
+            "electronic": 0.45,
+            "acoustic": 0.05,
+            "energy": 0.75,
+            "valence": 0.6,
+            "danceability": 0.8,
+            "90s": 0.2
+        }
+    },
+    {
+        "id": 4,
+        "title": "Creep - Radiohead",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.05,
+            "acoustic": 0.15,
+            "energy": 0.55,
+            "valence": 0.15,
+            "danceability": 0.3,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 5,
+        "title": "Teardrop - Massive Attack",
+        "features": {
+            "rock": 0.1,
+            "electronic": 0.85,
+            "acoustic": 0.2,
+            "energy": 0.4,
+            "valence": 0.2,
+            "danceability": 0.6,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 6,
+        "title": "Around the World - Daft Punk",
+        "features": {
+            "rock": 0.05,
+            "electronic": 0.95,
+            "acoustic": 0.05,
+            "energy": 0.8,
+            "valence": 0.75,
+            "danceability": 0.95,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 7,
+        "title": "Blackbird - The Beatles",
+        "features": {
+            "rock": 0.15,
+            "electronic": 0.0,
+            "acoustic": 0.95,
+            "energy": 0.2,
+            "valence": 0.45,
+            "danceability": 0.35,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 8,
+        "title": "Mr. Brightside - The Killers",
+        "features": {
+            "rock": 0.9,
+            "electronic": 0.15,
+            "acoustic": 0.05,
+            "energy": 0.9,
+            "valence": 0.5,
+            "danceability": 0.6,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 9,
+        "title": "Wonderwall - Oasis",
+        "features": {
+            "rock": 0.7,
+            "electronic": 0.0,
+            "acoustic": 0.75,
+            "energy": 0.5,
+            "valence": 0.4,
+            "danceability": 0.45,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 10,
+        "title": "Midnight City - M83",
+        "features": {
+            "rock": 0.15,
+            "electronic": 0.9,
+            "acoustic": 0.05,
+            "energy": 0.85,
+            "valence": 0.55,
+            "danceability": 0.7,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 11,
+        "title": "Hurt - Johnny Cash",
+        "features": {
+            "rock": 0.1,
+            "electronic": 0.0,
+            "acoustic": 0.9,
+            "energy": 0.25,
+            "valence": 0.1,
+            "danceability": 0.25,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 12,
+        "title": "Smells Like Teen Spirit - Nirvana",
+        "features": {
+            "rock": 0.95,
+            "electronic": 0.0,
+            "acoustic": 0.05,
+            "energy": 0.95,
+            "valence": 0.35,
+            "danceability": 0.5,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 13,
+        "title": "Bitter Sweet Symphony - The Verve",
+        "features": {
+            "rock": 0.75,
+            "electronic": 0.15,
+            "acoustic": 0.3,
+            "energy": 0.6,
+            "valence": 0.35,
+            "danceability": 0.45,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 14,
+        "title": "Common People - Pulp",
+        "features": {
+            "rock": 0.8,
+            "electronic": 0.25,
+            "acoustic": 0.1,
+            "energy": 0.8,
+            "valence": 0.65,
+            "danceability": 0.65,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 15,
+        "title": "Parklife - Blur",
+        "features": {
+            "rock": 0.8,
+            "electronic": 0.1,
+            "acoustic": 0.15,
+            "energy": 0.85,
+            "valence": 0.8,
+            "danceability": 0.7,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 16,
+        "title": "I Am the Resurrection - The Stone Roses",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.2,
+            "acoustic": 0.05,
+            "energy": 0.85,
+            "valence": 0.7,
+            "danceability": 0.75,
+            "90s": 0.2
+        }
+    },
+    {
+        "id": 17,
+        "title": "There Is a Light That Never Goes Out - The Smiths",
+        "features": {
+            "rock": 0.75,
+            "electronic": 0.05,
+            "acoustic": 0.35,
+            "energy": 0.55,
+            "valence": 0.3,
+            "danceability": 0.5,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 18,
+        "title": "How Soon Is Now? - The Smiths",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.15,
+            "acoustic": 0.1,
+            "energy": 0.65,
+            "valence": 0.2,
+            "danceability": 0.45,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 19,
+        "title": "Enjoy the Silence - Depeche Mode",
+        "features": {
+            "rock": 0.2,
+            "electronic": 0.85,
+            "acoustic": 0.05,
+            "energy": 0.65,
+            "valence": 0.4,
+            "danceability": 0.7,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 20,
+        "title": "Blue Monday - New Order",
+        "features": {
+            "rock": 0.15,
+            "electronic": 0.9,
+            "acoustic": 0.0,
+            "energy": 0.8,
+            "valence": 0.5,
+            "danceability": 0.85,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 21,
+        "title": "Bizarre Love Triangle - New Order",
+        "features": {
+            "rock": 0.2,
+            "electronic": 0.85,
+            "acoustic": 0.05,
+            "energy": 0.75,
+            "valence": 0.6,
+            "danceability": 0.8,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 22,
+        "title": "Karma Police - Radiohead",
+        "features": {
+            "rock": 0.75,
+            "electronic": 0.1,
+            "acoustic": 0.45,
+            "energy": 0.45,
+            "valence": 0.25,
+            "danceability": 0.35,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 23,
+        "title": "Paranoid Android - Radiohead",
+        "features": {
+            "rock": 0.9,
+            "electronic": 0.15,
+            "acoustic": 0.2,
+            "energy": 0.75,
+            "valence": 0.2,
+            "danceability": 0.3,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 24,
+        "title": "Black Hole Sun - Soundgarden",
+        "features": {
+            "rock": 0.9,
+            "electronic": 0.0,
+            "acoustic": 0.15,
+            "energy": 0.7,
+            "valence": 0.15,
+            "danceability": 0.35,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 25,
+        "title": "Alive - Pearl Jam",
+        "features": {
+            "rock": 0.95,
+            "electronic": 0.0,
+            "acoustic": 0.1,
+            "energy": 0.85,
+            "valence": 0.45,
+            "danceability": 0.4,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 26,
+        "title": "Everlong - Foo Fighters",
+        "features": {
+            "rock": 0.95,
+            "electronic": 0.0,
+            "acoustic": 0.1,
+            "energy": 0.9,
+            "valence": 0.55,
+            "danceability": 0.45,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 27,
+        "title": "1979 - The Smashing Pumpkins",
+        "features": {
+            "rock": 0.8,
+            "electronic": 0.2,
+            "acoustic": 0.2,
+            "energy": 0.65,
+            "valence": 0.4,
+            "danceability": 0.55,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 28,
+        "title": "Come As You Are - Nirvana",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.0,
+            "acoustic": 0.2,
+            "energy": 0.6,
+            "valence": 0.25,
+            "danceability": 0.45,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 29,
+        "title": "The Man Who Sold the World - Nirvana (Unplugged)",
+        "features": {
+            "rock": 0.6,
+            "electronic": 0.0,
+            "acoustic": 0.85,
+            "energy": 0.35,
+            "valence": 0.25,
+            "danceability": 0.4,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 30,
+        "title": "Yesterday - The Beatles",
+        "features": {
+            "rock": 0.15,
+            "electronic": 0.0,
+            "acoustic": 0.9,
+            "energy": 0.2,
+            "valence": 0.25,
+            "danceability": 0.3,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 31,
+        "title": "Here Comes the Sun - The Beatles",
+        "features": {
+            "rock": 0.25,
+            "electronic": 0.0,
+            "acoustic": 0.8,
+            "energy": 0.45,
+            "valence": 0.9,
+            "danceability": 0.55,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 32,
+        "title": "Wish You Were Here - Pink Floyd",
+        "features": {
+            "rock": 0.65,
+            "electronic": 0.05,
+            "acoustic": 0.75,
+            "energy": 0.35,
+            "valence": 0.25,
+            "danceability": 0.35,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 33,
+        "title": "One More Time - Daft Punk",
+        "features": {
+            "rock": 0.05,
+            "electronic": 0.95,
+            "acoustic": 0.0,
+            "energy": 0.85,
+            "valence": 0.85,
+            "danceability": 0.9,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 34,
+        "title": "Porcelain - Moby",
+        "features": {
+            "rock": 0.05,
+            "electronic": 0.85,
+            "acoustic": 0.25,
+            "energy": 0.4,
+            "valence": 0.3,
+            "danceability": 0.55,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 35,
+        "title": "Breathe - The Prodigy",
+        "features": {
+            "rock": 0.45,
+            "electronic": 0.85,
+            "acoustic": 0.0,
+            "energy": 0.95,
+            "valence": 0.3,
+            "danceability": 0.75,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 36,
+        "title": "Block Rockin' Beats - The Chemical Brothers",
+        "features": {
+            "rock": 0.25,
+            "electronic": 0.9,
+            "acoustic": 0.0,
+            "energy": 0.9,
+            "valence": 0.55,
+            "danceability": 0.8,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 37,
+        "title": "Glory Box - Portishead",
+        "features": {
+            "rock": 0.15,
+            "electronic": 0.75,
+            "acoustic": 0.2,
+            "energy": 0.35,
+            "valence": 0.15,
+            "danceability": 0.5,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 38,
+        "title": "Seven Nation Army - The White Stripes",
+        "features": {
+            "rock": 0.95,
+            "electronic": 0.0,
+            "acoustic": 0.05,
+            "energy": 0.8,
+            "valence": 0.45,
+            "danceability": 0.65,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 39,
+        "title": "Take Me Out - Franz Ferdinand",
+        "features": {
+            "rock": 0.9,
+            "electronic": 0.05,
+            "acoustic": 0.05,
+            "energy": 0.85,
+            "valence": 0.65,
+            "danceability": 0.75,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 40,
+        "title": "Last Nite - The Strokes",
+        "features": {
+            "rock": 0.9,
+            "electronic": 0.0,
+            "acoustic": 0.05,
+            "energy": 0.8,
+            "valence": 0.7,
+            "danceability": 0.65,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 41,
+        "title": "Do I Wanna Know? - Arctic Monkeys",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.05,
+            "acoustic": 0.1,
+            "energy": 0.55,
+            "valence": 0.3,
+            "danceability": 0.6,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 42,
+        "title": "Fluorescent Adolescent - Arctic Monkeys",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.0,
+            "acoustic": 0.1,
+            "energy": 0.75,
+            "valence": 0.7,
+            "danceability": 0.65,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 43,
+        "title": "Kids - MGMT",
+        "features": {
+            "rock": 0.15,
+            "electronic": 0.9,
+            "acoustic": 0.05,
+            "energy": 0.85,
+            "valence": 0.75,
+            "danceability": 0.8,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 44,
+        "title": "Genesis - Justice",
+        "features": {
+            "rock": 0.2,
+            "electronic": 0.95,
+            "acoustic": 0.0,
+            "energy": 0.9,
+            "valence": 0.4,
+            "danceability": 0.75,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 45,
+        "title": "Fast Car - Tracy Chapman",
+        "features": {
+            "rock": 0.15,
+            "electronic": 0.0,
+            "acoustic": 0.9,
+            "energy": 0.3,
+            "valence": 0.3,
+            "danceability": 0.5,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 46,
+        "title": "Hallelujah - Jeff Buckley",
+        "features": {
+            "rock": 0.25,
+            "electronic": 0.0,
+            "acoustic": 0.85,
+            "energy": 0.25,
+            "valence": 0.15,
+            "danceability": 0.25,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 47,
+        "title": "Landslide - Fleetwood Mac",
+        "features": {
+            "rock": 0.2,
+            "electronic": 0.0,
+            "acoustic": 0.9,
+            "energy": 0.2,
+            "valence": 0.35,
+            "danceability": 0.4,
+            "90s": 0.0
+        }
+    },
+    {
+        "id": 48,
+        "title": "Torn - Natalie Imbruglia",
+        "features": {
+            "rock": 0.65,
+            "electronic": 0.1,
+            "acoustic": 0.35,
+            "energy": 0.65,
+            "valence": 0.5,
+            "danceability": 0.6,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 49,
+        "title": "Iris - Goo Goo Dolls",
+        "features": {
+            "rock": 0.75,
+            "electronic": 0.0,
+            "acoustic": 0.55,
+            "energy": 0.65,
+            "valence": 0.3,
+            "danceability": 0.35,
+            "90s": 1.0
+        }
+    },
+    {
+        "id": 50,
+        "title": "Don't Look Back in Anger - Oasis",
+        "features": {
+            "rock": 0.85,
+            "electronic": 0.0,
+            "acoustic": 0.3,
+            "energy": 0.75,
+            "valence": 0.55,
+            "danceability": 0.45,
+            "90s": 1.0
+        }
+    }
+]
