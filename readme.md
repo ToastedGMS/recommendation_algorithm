@@ -1,43 +1,97 @@
 # Recommendation Algorithm
 
-This is a quick project I put together out of curiosity. During a music listening session I started wondering about how the streaming service I was using decided how to recommend songs to me. How did it know what I wanted to listen to? I ended up deciding to attempt to build a mini version of this system. Of course my code is not gonna rival Amazon or Spotify any time soon, but it serves as a tool to visualize how these bigger algorithms decide what a user might be inclined to consume next, be it a movie, a song, a post or even their next T-shirt.
+[English](#english) | [Português](#português)
 
 ---
 
-# But What is a Recommendation Algorithm?
+## English
 
-A recommendation algorithm is basically a decision making scoring system, design to suggest relevant content to a user based on data. This can be used anywhere, from e-commerce platforms, to streaming services, social networks, supply chain optimization, healthcare, and basically any industry where there is an advantage to be had in successfully predicting what a user might want next.
+A content-based music recommendation algorithm built with TypeScript and an interactive vanilla HTML/JS demo. It models user preferences as a 7-dimensional audio feature vector and ranks songs using cosine similarity.
 
-# Types of Recommendation Algorithms
+> Looking for the story and concepts behind this project? Check out [blog-post.md](./blog-post.md).
 
-The first thing I stumbled upon were the two major approaches to solving this problem, which I will shortly talk about below
+### How It Works
 
-## Collaborative Approach
+1. **Audio Features (`types.ts`)**: Each song in `data.json` has weighted values from `0.0` to `1.0` across seven features: `rock`, `electronic`, `acoustic`, `energy`, `valence`, `danceability`, and `90s`.
+2. **Taste Updates (`rate.ts`)**: A user starts with a neutral taste vector (`0` for all features). Liking (`+`) a song adds its features to the user's taste vector; disliking (`-`) subtracts them.
+3. **Similarity Scoring (`compare.ts`)**: Computes the cosine similarity between the user's taste vector and each unrated song's feature vector (returning `0` if either vector has zero magnitude).
+4. **Ranking (`main.ts` & `index.html`)**: Filters out already-rated songs, scores the remaining catalog, and sorts from highest to lowest similarity.
 
-Basically works by analyzing which titles users have rated, and recommending to user 1 titles that they have not yet consumed, that have been rated well by user 2 which has highly rated the same titles that user 1 did.
+### Project Structure
 
-## Content-Based Approach
+- `data.json` — Seed catalog of songs with weighted audio features.
+- `types.ts` — TypeScript interfaces (`AudioFeatures`, `User`, `Song`).
+- `rate.ts` — `updateTaste` function to update a user's taste vector on like/dislike.
+- `compare.ts` — `compare` function implementing cosine similarity.
+- `main.ts` — Minimal CLI entry point demonstrating ratings and recommendations.
+- `index.html` — Interactive browser demo with live taste vector visualization and English/Portuguese UI.
+- `blog-post.md` — Draft notes and narrative write-up about how the algorithm works.
 
-This approach works by giving each title it's sub-categories, and then recommending to users content which has been rated well and contains similar sub-categories to the content they liked. For this project, since the idea is building just a demonstrative algorithm, we will go with content based approach, because it doesn't require a big user-base to determine recommendations. This approach can work even from a single rating by a single user, putting together a list with all related content immediately.
+### Running the Interactive Demo
+
+First, install dependencies and compile the TypeScript files to `dist/`:
+
+```bash
+npm install
+npm run build
+```
+
+Because `index.html` loads `data.json` and the compiled modules in `dist/` via ES module imports and `fetch`, serve the directory with a local static web server (instead of opening `index.html` via `file://`):
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser.
+
+### Research Sources
+
+- https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/
+- https://www.tigergraph.com/glossary/recommendation-algorithms/
 
 ---
 
-# The Data
+## Português
 
-To get started, the first thing I did was have an AI create a JSON list of songs, the seeded data we're actually going to be sorting and recommending here. Instead of just slapping simple "yes or no" tags on 50 tracks—which would quickly end up giving a bunch of different songs the exact same score—each song gets a weighted value from 0.0 to 1.0 across seven categories: rock, electronic, acoustic, energy, valence (basically how happy or sad the track sounds), danceability, and whether it's from the 90s. This was highly inspired by the tags Spotify uses on their system.
+Um algoritmo de recomendação musical baseado em conteúdo, construído com TypeScript e uma demonstração interativa em HTML/JS puro. Ele modela as preferências do usuário como um vetor de 7 características de áudio e ordena as músicas usando similaridade de cosseno.
 
-That way, a song isn't forced into a single box. Wonderwall can be mostly rock and mostly acoustic, while Champagne Supernova and Creep can both sit in that 90s rock bucket without tying for first place, since Creep is noticeably darker and lower energy. It gives the algorithm just enough nuance to actually rank things instead of throwing back a wall of identical matches.
+> Quer ler a história e os conceitos por trás deste projeto? Veja [blog-post.md](./blog-post.md).
 
-Of course the more data we have, the better the algorithm works, but I believe that, for the current purpose, this is enough.
+### Como Funciona
 
----
+1. **Características de Áudio (`types.ts`)**: Cada música em `data.json` possui valores ponderados de `0.0` a `1.0` em sete categorias: `rock`, `electronic`, `acoustic`, `energy`, `valence`, `danceability` e `90s`.
+2. **Atualização de Gosto (`rate.ts`)**: O usuário começa com um vetor de gosto neutro (`0` em todas as características). Curtir (`+`) uma música soma suas características ao vetor do usuário; não curtir (`-`) subtrai.
+3. **Pontuação de Similaridade (`compare.ts`)**: Calcula a similaridade de cosseno entre o vetor de gosto do usuário e o vetor de cada música ainda não avaliada (retornando `0` se algum dos vetores tiver magnitude zero).
+4. **Ranqueamento (`main.ts` e `index.html`)**: Filtra as músicas já avaliadas, calcula a pontuação do catálogo restante e ordena da maior para a menor similaridade.
 
-# Hands-On
+### Estrutura do Projeto
 
-I decided to go wit Golang for this, simply because I like the language.
+- `data.json` — Catálogo inicial de músicas com características de áudio ponderadas.
+- `types.ts` — Interfaces TypeScript (`AudioFeatures`, `User`, `Song`).
+- `rate.ts` — Função `updateTaste` para atualizar o vetor de gosto ao curtir/não curtir.
+- `compare.ts` — Função `compare` implementando a similaridade de cosseno.
+- `main.ts` — Ponto de entrada simples em linha de comando demonstrando avaliações e recomendações.
+- `index.html` — Demonstração interativa no navegador com visualização do vetor de gosto ao vivo e interface em Inglês/Português.
+- `blog-post.md` — Rascunho e texto explicativo sobre como o algoritmo funciona.
 
-# Research Sources
+### Executando a Demonstração Interativa
 
-https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/
+Primeiro, instale as dependências e compile os arquivos TypeScript para `dist/`:
 
-https://www.tigergraph.com/glossary/recommendation-algorithms/
+```bash
+npm install
+npm run build
+```
+
+Como o `index.html` carrega o `data.json` e os módulos compilados em `dist/` via módulos ES e `fetch`, sirva a pasta com um servidor web estático local (em vez de abrir o arquivo diretamente via `file://`):
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois, abra `http://localhost:8000` no seu navegador.
+
+### Fontes de Pesquisa
+
+- https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/
+- https://www.tigergraph.com/glossary/recommendation-algorithms/
