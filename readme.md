@@ -22,6 +22,20 @@ This approach works by giving each title it's sub-categories, and then recommend
 
 ---
 
+# The Data
+
+To get started, the first thing I did was have an AI create a JSON list of songs, the seeded data we're actually going to be sorting and recommending here. Instead of just slapping simple "yes or no" tags on 50 tracks—which would quickly end up giving a bunch of different songs the exact same score—each song gets a weighted value from 0.0 to 1.0 across seven categories: rock, electronic, acoustic, energy, valence (basically how happy or sad the track sounds), danceability, and whether it's from the 90s. This was highly inspired by the tags Spotify uses on their system.
+
+That way, a song isn't forced into a single box. Wonderwall can be mostly rock and mostly acoustic, while Champagne Supernova and Creep can both sit in that 90s rock bucket without tying for first place, since Creep is noticeably darker and lower energy. It gives the algorithm just enough nuance to actually rank things instead of throwing back a wall of identical matches.
+
+Of course the more data we have, the better the algorithm works, but I believe that, for the current purpose, this is enough.
+
+---
+
+# Hands-On
+
+I decided to go wit Golang for this, simply because I like the language.
+
 # Research Sources
 
 https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/
