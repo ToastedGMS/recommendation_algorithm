@@ -21,13 +21,16 @@ export default function main() {
         id: 1,
         name: 'Name',
         taste: {
-            rock: 0,
-            acoustic: 0,
             danceability: 0,
-            electronic: 0,
             energy: 0,
             valence: 0,
-            '90s': 0,
+            acousticness: 0,
+            instrumentalness: 0,
+            speechiness: 0,
+            liveness: 0,
+            tempo: 0,
+            loudness: 0,
+            mode: 0,
         },
     };
     const readSongs = [];

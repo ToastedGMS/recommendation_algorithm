@@ -1,29 +1,19 @@
 export default function compare(userTaste, songFeatures) {
-    const dotProduct = userTaste.rock * songFeatures.rock +
-        userTaste.electronic * songFeatures.electronic +
-        userTaste.acoustic * songFeatures.acoustic +
-        userTaste.energy * songFeatures.energy +
-        userTaste.valence * songFeatures.valence +
-        userTaste.danceability * songFeatures.danceability +
-        userTaste['90s'] * songFeatures['90s'];
-    const magnitudeA = Math.sqrt(userTaste.rock * userTaste.rock +
-        userTaste.electronic * userTaste.electronic +
-        userTaste.acoustic * userTaste.acoustic +
-        userTaste.energy * userTaste.energy +
-        userTaste.valence * userTaste.valence +
-        userTaste.danceability * userTaste.danceability +
-        userTaste['90s'] * userTaste['90s']);
-    const magnitudeB = Math.sqrt(songFeatures.rock * songFeatures.rock +
-        songFeatures.electronic * songFeatures.electronic +
-        songFeatures.acoustic * songFeatures.acoustic +
-        songFeatures.energy * songFeatures.energy +
-        songFeatures.valence * songFeatures.valence +
-        songFeatures.danceability * songFeatures.danceability +
-        songFeatures['90s'] * songFeatures['90s']);
-    if (magnitudeA * magnitudeB === 0) {
+    const keys = Object.keys(userTaste);
+    let dotProduct = 0;
+    let sumSqA = 0;
+    let sumSqB = 0;
+    for (const key of keys) {
+        const a = userTaste[key];
+        const b = songFeatures[key];
+        dotProduct += a * b;
+        sumSqA += a * a;
+        sumSqB += b * b;
+    }
+    const magnitudeA = Math.sqrt(sumSqA);
+    const magnitudeB = Math.sqrt(sumSqB);
+    if (magnitudeA === 0 || magnitudeB === 0) {
         return 0;
     }
-    else {
-        return dotProduct / (magnitudeA * magnitudeB);
-    }
+    return dotProduct / (magnitudeA * magnitudeB);
 }
