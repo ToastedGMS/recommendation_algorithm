@@ -16,6 +16,11 @@ const featureNames: (keyof AudioFeatures)[] = [
 
 type Language = 'en' | 'pt';
 
+interface RatingEntry {
+	song: Song;
+	action: '+' | '-';
+}
+
 const translations = {
 	en: {
 		pageTitle: 'Music Recommendation Algorithm',
@@ -33,6 +38,8 @@ const translations = {
 			"Liking adds the song's centered features; disliking subtracts them.",
 		initialActionNote: 'No ratings yet. All taste values start at 0.',
 		resetActionNote: 'Taste reset to 0 across all features.',
+		historySummary: (count: number) => `Rating History (${count})`,
+		emptyHistory: 'No songs rated yet.',
 		recommendationsHeading:
 			'3. Live Recommendations (Top 8 by Cosine Similarity)',
 		zeroTasteHint:
@@ -76,6 +83,8 @@ const translations = {
 		initialActionNote:
 			'Nenhuma avaliação ainda. Todos os valores começam em 0.',
 		resetActionNote: 'Gosto resetado para 0 em todas as características.',
+		historySummary: (count: number) => `Histórico de Avaliações (${count})`,
+		emptyHistory: 'Nenhuma música avaliada ainda.',
 		recommendationsHeading:
 			'3. Recomendações ao Vivo (Top 8 por Similaridade de Cosseno)',
 		zeroTasteHint:
@@ -117,6 +126,7 @@ let user: User = {
 	taste: createEmptyTaste(),
 };
 let ratedSongIds: number[] = [];
+let ratingHistory: RatingEntry[] = [];
 let currentSong: Song | null = null;
 
 function pickRandomSong() {
@@ -178,6 +188,37 @@ function renderTasteVector() {
 		`;
 		container.appendChild(row);
 	}
+}
+
+function renderHistory() {
+	const copy = translations[currentLanguage];
+	const summary = document.getElementById('history-summary')!;
+	const list = document.getElementById('history-list')!;
+
+	summary.textContent = copy.historySummary(ratingHistory.length);
+	list.innerHTML = '';
+
+	if (ratingHistory.length === 0) {
+		const emptyItem = document.createElement('li');
+		emptyItem.className = 'muted';
+		emptyItem.textContent = copy.emptyHistory;
+		list.appendChild(emptyItem);
+		return;
+	}
+
+	[...ratingHistory].reverse().forEach(({ song, action }) => {
+		const item = document.createElement('li');
+		item.className = 'recommendation-item';
+		const badgeColor = action === '+' ? '#16a34a' : '#dc2626';
+		item.innerHTML = `
+			<div>
+				<span>${song.title}</span>
+				<span class="muted">(${song.genre})</span>
+			</div>
+			<span class="recommendation-score" style="color: ${badgeColor}">${action}</span>
+		`;
+		list.appendChild(item);
+	});
 }
 
 function renderRecommendations() {
@@ -264,7 +305,7 @@ function renderAll() {
 		songContainer.classList.remove('hidden');
 		allRatedMessage.classList.add('hidden');
 		document.getElementById('current-song-title')!.textContent =
-			`${currentSong.title} (${currentSong.genre})`;
+			`${currentSong.title}`;
 		renderSongFeatures();
 	} else {
 		songContainer.classList.add('hidden');
@@ -273,6 +314,7 @@ function renderAll() {
 
 	renderTasteVector();
 	renderLastActionNote();
+	renderHistory();
 	renderRecommendations();
 }
 
@@ -292,9 +334,10 @@ function setLanguage(language: Language) {
 function handleRating(action: '+' | '-') {
 	if (!currentSong) return;
 
-	const ratedTitle = currentSong.title;
-	rateSong(songs, user, currentSong.id, action, ratedSongIds);
-	lastAction = { type: action, title: ratedTitle };
+	const ratedSong = currentSong;
+	rateSong(songs, user, ratedSong.id, action, ratedSongIds);
+	ratingHistory.push({ song: ratedSong, action });
+	lastAction = { type: action, title: ratedSong.title };
 
 	pickRandomSong();
 	renderAll();
@@ -303,6 +346,7 @@ function handleRating(action: '+' | '-') {
 function resetSession() {
 	user.taste = createEmptyTaste();
 	ratedSongIds = [];
+	ratingHistory = [];
 	lastAction = { type: 'reset', title: '' };
 	pickRandomSong();
 	renderAll();
