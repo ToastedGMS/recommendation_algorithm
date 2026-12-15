@@ -300,6 +300,17 @@ function renderAll() {
 
 	const songContainer = document.getElementById('current-song-container')!;
 	const allRatedMessage = document.getElementById('all-rated-message')!;
+	const audioPlayer = document.getElementById(
+		'song-preview',
+	) as HTMLAudioElement;
+	if (currentSong?.previewUrl) {
+		audioPlayer.src = currentSong.previewUrl;
+		audioPlayer.classList.remove('hidden');
+	} else {
+		audioPlayer.pause();
+		audioPlayer.removeAttribute('src');
+		audioPlayer.classList.add('hidden');
+	}
 
 	if (currentSong) {
 		songContainer.classList.remove('hidden');

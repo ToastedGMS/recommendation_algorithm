@@ -24,5 +24,6 @@ export interface Song {
 	id: number;
 	title: string;
 	genre: string;
+	previewUrl: string | null;
 	features: AudioFeatures;
 }
