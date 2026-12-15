@@ -305,7 +305,7 @@ function renderAll() {
 		songContainer.classList.remove('hidden');
 		allRatedMessage.classList.add('hidden');
 		document.getElementById('current-song-title')!.textContent =
-			`${currentSong.title}`;
+			`${currentSong.title} (${currentSong.genre})`;
 		renderSongFeatures();
 	} else {
 		songContainer.classList.add('hidden');
