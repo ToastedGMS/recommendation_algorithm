@@ -1,11 +1,14 @@
 export interface AudioFeatures {
-	rock: number;
-	electronic: number;
-	acoustic: number;
+	danceability: number;
 	energy: number;
 	valence: number;
-	danceability: number;
-	'90s': number;
+	acousticness: number;
+	instrumentalness: number;
+	speechiness: number;
+	liveness: number;
+	tempo: number;
+	loudness: number;
+	mode: number;
 }
 
 // we start out by defining a user with the same tastes as the song characteristics.
@@ -20,5 +23,6 @@ export interface User {
 export interface Song {
 	id: number;
 	title: string;
+	genre: string;
 	features: AudioFeatures;
 }
