@@ -323,6 +323,17 @@ function renderAll() {
 		}
 	}
 
+	if (currentSong) {
+		songContainer.classList.remove('hidden');
+		allRatedMessage.classList.add('hidden');
+		document.getElementById('current-song-title')!.textContent =
+			`${currentSong.title} (${currentSong.genre})`;
+		renderSongFeatures();
+	} else {
+		songContainer.classList.add('hidden');
+		allRatedMessage.classList.remove('hidden');
+	}
+
 	renderTasteVector();
 	renderLastActionNote();
 	renderHistory();
