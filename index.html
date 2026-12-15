@@ -286,27 +286,10 @@
 
 		<div id="load-error" class="card hidden"></div>
 
-		<section class="card">
-			<h2 id="profile-heading">1. User Profile</h2>
-			<form id="user-form" class="row">
-				<input
-					id="name-input"
-					type="text"
-					placeholder="Enter your name"
-					required
-				/>
-				<button type="submit" id="start-button" class="primary">
-					Start / Rename
-				</button>
-				<button type="button" id="reset-button">Reset Taste</button>
-			</form>
-			<p id="user-summary" class="muted" style="margin: 10px 0 0"></p>
-		</section>
-
-		<div id="workspace" class="hidden">
+		<div id="workspace">
 			<div class="grid">
 				<section class="card">
-					<h2 id="rate-heading">2. Rate This Random Song</h2>
+					<h2 id="rate-heading">1. Rate This Random Song</h2>
 					<div id="current-song-container">
 						<p id="current-song-title" class="song-title"></p>
 						<div id="current-song-features" class="feature-list"></div>
@@ -327,7 +310,15 @@
 				</section>
 
 				<section class="card">
-					<h2 id="taste-heading">3. Your Live Taste Vector</h2>
+					<div
+						class="header-bar"
+						style="align-items: center; margin-bottom: 12px"
+					>
+						<h2 id="taste-heading" style="margin: 0">
+							2. Your Live Taste Vector
+						</h2>
+						<button type="button" id="reset-button">Reset Taste</button>
+					</div>
 					<p id="taste-description" class="muted" style="margin: 0 0 12px">
 						Liking adds the song's features; disliking subtracts them.
 					</p>
@@ -340,7 +331,7 @@
 
 			<section class="card">
 				<h2 id="recommendations-heading">
-					4. Live Recommendations (Top 8 by Cosine Similarity)
+					3. Live Recommendations (Top 8 by Cosine Similarity)
 				</h2>
 				<p id="recommendations-hint" class="muted" style="margin: 0 0 12px">
 					Rate at least one song to see personalized rankings.
