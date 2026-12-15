@@ -30,29 +30,18 @@ export default function main() {
 		id: 1,
 		name: 'Name',
 		taste: {
-			rock: 0,
-			acoustic: 0,
 			danceability: 0,
-			electronic: 0,
 			energy: 0,
 			valence: 0,
-			'90s': 0,
+			acousticness: 0,
+			instrumentalness: 0,
+			speechiness: 0,
+			liveness: 0,
+			tempo: 0,
+			loudness: 0,
+			mode: 0,
 		},
 	};
-
-	const readSongs: number[] = [];
-
-	// Example ratings: like two 90s rock songs, dislike an electronic dance track
-	rateSong(user, 1, '+', readSongs); // Champagne Supernova - Oasis
-	rateSong(user, 4, '+', readSongs); // Creep - Radiohead
-	rateSong(user, 6, '-', readSongs); // Around the World - Daft Punk
-
-	const recommendations = recommend(user, readSongs, 5);
-
-	console.log(`Top recommendations for ${user.name}:`);
-	recommendations.forEach(({ song, score }, index) => {
-		console.log(`${index + 1}. ${song.title} (score: ${score.toFixed(3)})`);
-	});
 }
 
 main();
