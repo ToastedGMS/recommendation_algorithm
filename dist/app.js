@@ -20,6 +20,7 @@ const translations = {
         likeButton: 'Like (+)',
         dislikeButton: 'Dislike (-)',
         skipButton: 'Skip',
+        noPreview: 'No audio preview available for this track.',
         allRatedMessage: 'You have rated every song in the catalog! Click "Reset Taste" to start over.',
         tasteHeading: '2. Your Live Taste Vector',
         tasteDescription: "Liking adds the song's centered features; disliking subtracts them.",
@@ -55,6 +56,7 @@ const translations = {
         likeButton: 'Curtir (+)',
         dislikeButton: 'Não Curtir (-)',
         skipButton: 'Pular',
+        noPreview: 'Prévia de áudio indisponível para esta faixa.',
         allRatedMessage: 'Você já avaliou todas as músicas do catálogo! Clique em "Resetar Gosto" para começar de novo.',
         tasteHeading: '2. Seu Vetor de Gosto ao Vivo',
         tasteDescription: 'Curtir soma as características centralizadas da música; não curtir subtrai.',
@@ -165,7 +167,7 @@ function renderHistory() {
     [...ratingHistory].reverse().forEach(({ song, action }) => {
         const item = document.createElement('li');
         item.className = 'recommendation-item';
-        const badgeColor = action === '+' ? '#16a34a' : '#dc2626';
+        const badgeColor = action === '+' ? '#34d399' : '#f87171';
         item.innerHTML = `
 			<div>
 				<span>${song.title}</span>
@@ -243,25 +245,23 @@ function renderAll() {
     const songContainer = document.getElementById('current-song-container');
     const allRatedMessage = document.getElementById('all-rated-message');
     const audioPlayer = document.getElementById('song-preview');
+    const previewFallback = document.getElementById('preview-fallback');
+    previewFallback.textContent = translations[currentLanguage].noPreview;
     if (currentSong?.previewUrl) {
         audioPlayer.src = currentSong.previewUrl;
         audioPlayer.classList.remove('hidden');
+        previewFallback.classList.add('hidden');
     }
     else {
         audioPlayer.pause();
         audioPlayer.removeAttribute('src');
         audioPlayer.classList.add('hidden');
-    }
-    if (currentSong) {
-        songContainer.classList.remove('hidden');
-        allRatedMessage.classList.add('hidden');
-        document.getElementById('current-song-title').textContent =
-            `${currentSong.title} (${currentSong.genre})`;
-        renderSongFeatures();
-    }
-    else {
-        songContainer.classList.add('hidden');
-        allRatedMessage.classList.remove('hidden');
+        if (currentSong) {
+            previewFallback.classList.remove('hidden');
+        }
+        else {
+            previewFallback.classList.add('hidden');
+        }
     }
     renderTasteVector();
     renderLastActionNote();
