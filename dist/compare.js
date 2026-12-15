@@ -5,7 +5,7 @@ export default function compare(userTaste, songFeatures) {
     let sumSqB = 0;
     for (const key of keys) {
         const a = userTaste[key];
-        const b = songFeatures[key];
+        const b = songFeatures[key] - 0.5;
         dotProduct += a * b;
         sumSqA += a * a;
         sumSqB += b * b;
