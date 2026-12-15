@@ -25,6 +25,8 @@ const translations = {
         tasteDescription: "Liking adds the song's centered features; disliking subtracts them.",
         initialActionNote: 'No ratings yet. All taste values start at 0.',
         resetActionNote: 'Taste reset to 0 across all features.',
+        historySummary: (count) => `Rating History (${count})`,
+        emptyHistory: 'No songs rated yet.',
         recommendationsHeading: '3. Live Recommendations (Top 8 by Cosine Similarity)',
         zeroTasteHint: 'Your taste vector is currently 0 across all features, so every song scores 0.000. Like or dislike a song to start ranking.',
         recommendationsHint: (ratedCount, remaining) => `Rated: ${ratedCount} | Showing top matches out of ${remaining} unrated songs:`,
@@ -58,6 +60,8 @@ const translations = {
         tasteDescription: 'Curtir soma as características centralizadas da música; não curtir subtrai.',
         initialActionNote: 'Nenhuma avaliação ainda. Todos os valores começam em 0.',
         resetActionNote: 'Gosto resetado para 0 em todas as características.',
+        historySummary: (count) => `Histórico de Avaliações (${count})`,
+        emptyHistory: 'Nenhuma música avaliada ainda.',
         recommendationsHeading: '3. Recomendações ao Vivo (Top 8 por Similaridade de Cosseno)',
         zeroTasteHint: 'Seu vetor de gosto está em 0 em todas as características, então todas as músicas têm pontuação 0.000. Curta ou não curta uma música para começar.',
         recommendationsHint: (ratedCount, remaining) => `Avaliadas: ${ratedCount} | Mostrando melhores combinações entre ${remaining} músicas não avaliadas:`,
@@ -92,6 +96,7 @@ let user = {
     taste: createEmptyTaste(),
 };
 let ratedSongIds = [];
+let ratingHistory = [];
 let currentSong = null;
 function pickRandomSong() {
     const unratedSongs = songs.filter((song) => !ratedSongIds.includes(song.id));
@@ -143,6 +148,33 @@ function renderTasteVector() {
 		`;
         container.appendChild(row);
     }
+}
+function renderHistory() {
+    const copy = translations[currentLanguage];
+    const summary = document.getElementById('history-summary');
+    const list = document.getElementById('history-list');
+    summary.textContent = copy.historySummary(ratingHistory.length);
+    list.innerHTML = '';
+    if (ratingHistory.length === 0) {
+        const emptyItem = document.createElement('li');
+        emptyItem.className = 'muted';
+        emptyItem.textContent = copy.emptyHistory;
+        list.appendChild(emptyItem);
+        return;
+    }
+    [...ratingHistory].reverse().forEach(({ song, action }) => {
+        const item = document.createElement('li');
+        item.className = 'recommendation-item';
+        const badgeColor = action === '+' ? '#16a34a' : '#dc2626';
+        item.innerHTML = `
+			<div>
+				<span>${song.title}</span>
+				<span class="muted">(${song.genre})</span>
+			</div>
+			<span class="recommendation-score" style="color: ${badgeColor}">${action}</span>
+		`;
+        list.appendChild(item);
+    });
 }
 function renderRecommendations() {
     const list = document.getElementById('recommendations-list');
@@ -214,7 +246,7 @@ function renderAll() {
         songContainer.classList.remove('hidden');
         allRatedMessage.classList.add('hidden');
         document.getElementById('current-song-title').textContent =
-            `${currentSong.title} (${currentSong.genre})`;
+            `${currentSong.title}`;
         renderSongFeatures();
     }
     else {
@@ -223,6 +255,7 @@ function renderAll() {
     }
     renderTasteVector();
     renderLastActionNote();
+    renderHistory();
     renderRecommendations();
 }
 function setLanguage(language) {
@@ -238,15 +271,17 @@ function setLanguage(language) {
 function handleRating(action) {
     if (!currentSong)
         return;
-    const ratedTitle = currentSong.title;
-    rateSong(songs, user, currentSong.id, action, ratedSongIds);
-    lastAction = { type: action, title: ratedTitle };
+    const ratedSong = currentSong;
+    rateSong(songs, user, ratedSong.id, action, ratedSongIds);
+    ratingHistory.push({ song: ratedSong, action });
+    lastAction = { type: action, title: ratedSong.title };
     pickRandomSong();
     renderAll();
 }
 function resetSession() {
     user.taste = createEmptyTaste();
     ratedSongIds = [];
+    ratingHistory = [];
     lastAction = { type: 'reset', title: '' };
     pickRandomSong();
     renderAll();
