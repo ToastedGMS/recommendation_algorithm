@@ -9,7 +9,7 @@
 A content-based music recommendation algorithm built from scratch with TypeScript and an interactive vanilla HTML/JS demo. It models user preferences as a 10-dimensional audio feature vector and ranks 500 tracks in real time using cosine similarity.
 
 - **Live Demo:** https://toastedgms.github.io/recommendation_algorithm/
-- **Deep Dive:** Read the full story, math fixes, and limitations in [blog-post.md](./blog-post.md). (WIP!)
+- **Deep Dive:** Read the full story, math fixes, and limitations in [Building a Basic Music Recommendation Algorithm (From Scratch)](https://gabrielsiqueira.dev/blog/en/recommendation-algorithm/).
 
 ### How It Works
 
@@ -58,7 +58,7 @@ Then open `http://localhost:8000` in your browser.
 Um algoritmo de recomendação musical baseado em conteúdo, construído do zero com TypeScript e uma demonstração interativa em HTML/JS puro. Ele modela as preferências do usuário como um vetor de 10 características de áudio e ordena 500 músicas em tempo real usando similaridade de cosseno.
 
 - **Demonstração ao Vivo:** https://toastedgms.github.io/recommendation_algorithm/
-- **Artigo Completo:** Leia a história, as correções matemáticas e as limitações do modelo em [blog-post.md](./blog-post.md). (WIP!)
+- **Artigo Completo:** Leia a história, as correções matemáticas e as limitações do modelo em [Construindo um Algoritmo Básico de Recomendação Musical (do Zero)](https://gabrielsiqueira.dev/blog/pt/recommendation-algorithm/).
 
 ### Como Funciona
 
